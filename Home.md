@@ -80,6 +80,6 @@ Use the sidebar to explore all available pages, or jump directly to:
 - [[Tracker UI]]  
 - [[Manager UI]]  
 - [[FAQ]]  
-- [[Changelog]]
+- [Changelog](https://github.com/StygianTechnica/SillyTavern-StateEngine/commits/main)
 
 ---
