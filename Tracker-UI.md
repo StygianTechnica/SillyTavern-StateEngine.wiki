@@ -19,7 +19,7 @@ The Tracker provides:
 - Dependency visibility  
 - Chat‑scoped state separation  
 
-The Tracker is your primary interface during active roleplay or gameplay.
+The Tracker is an interface for viewing the variable state logic while using chat.
 
 <img width="293" height="290" alt="image" src="https://github.com/user-attachments/assets/11343288-38a7-44f1-bc62-28015e6fce0b" />
 
