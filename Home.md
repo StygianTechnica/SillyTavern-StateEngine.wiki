@@ -40,4 +40,46 @@ With the State Engine, you can build:
 - Game mechanics and rule systems  
 - Dynamic branching logic  
 - Multi‑variable computed systems  
-- Scenario presets that can
+- Scenario presets that can be shared or reused  
+
+The engine is designed to be **predictable**, **extensible**, and **safe**, giving you full control over how your world behaves.
+
+---
+
+## Recommended Starting Points
+
+If you're new to the State Engine, begin with:
+
+[[Introduction to the State Engine]]
+
+Then continue with:
+
+[[Getting Started with the State Engine]]
+
+And once you're comfortable with the basics:
+
+[[Computed Variables]]
+
+---
+
+## Contributing
+
+This wiki is a living document.  
+If you have suggestions, improvements, or examples you'd like to contribute, feel free to open an issue or submit content.
+
+---
+
+## Navigation
+
+Use the sidebar to explore all available pages, or jump directly to:
+
+- [[Core Concepts]]  
+- [[Prompt Integration]]  
+- [[Variable Types]]  
+- [[DSL Expression Guide]]  
+- [[Tracker UI]]  
+- [[Manager UI]]  
+- [[FAQ]]  
+- [[Changelog]]
+
+---
