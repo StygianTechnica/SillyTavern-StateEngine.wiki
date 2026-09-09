@@ -1,0 +1,246 @@
+# Prompt Integration
+
+This page explains how State Engine variables are inserted into prompts, how macros work, how values update, and how to structure your prompts so the model receives accurate, deterministic world‑state information.
+
+Prompt Integration is how your variables become visible to the model.
+
+---
+
+## What Prompt Integration Is
+
+Prompt Integration is the process of embedding State Engine variable values directly into your prompt text using **macros**.
+
+When you write:
+
+    {{ variableName }}
+
+The State Engine replaces that macro with the **current value** of the variable at the moment the prompt is sent.
+
+This allows your prompts to reflect live world‑state.
+
+---
+
+## Macro Syntax
+
+Macros use the standard SillyTavern format:
+
+    {{ variableName }}
+
+Examples:
+
+    The weather is {{ weather }}.
+    Your current HP is {{ hp }}.
+    You are carrying {{ inventory_count }} items.
+
+Macros work for **all variable types**:
+
+- string  
+- number  
+- boolean  
+- array  
+- enum  
+- calculated  
+
+---
+
+## How Macro Expansion Works
+
+When you send a message:
+
+1. SillyTavern scans your prompt for `{{ variableName }}`  
+2. The State Engine provides the current value of that variable  
+3. SillyTavern replaces the macro with the value  
+4. The final prompt is sent to the model  
+
+This happens **every time** you send a message.
+
+---
+
+## Live Updating
+
+Macros always reflect the **latest** variable values.
+
+If you change a variable in the Tracker:
+
+- the macro output updates immediately  
+- no refresh required  
+- no reload required  
+
+If a computed variable changes:
+
+- its macro output updates automatically  
+- dependencies are evaluated first  
+- the final value is inserted into the prompt  
+
+---
+
+## Using Arrays in Prompts
+
+Arrays are inserted as JSON‑style lists:
+
+    {{ inventory }}
+
+Example output:
+
+    ["rope", "torch", "map"]
+
+If you want a formatted list, create a computed variable that produces a string:
+
+    inventory_string = inventory.join(", ")
+
+Then use:
+
+    {{ inventory_string }}
+
+---
+
+## Using Booleans in Prompts
+
+Booleans output as:
+
+    true
+    false
+
+Example:
+
+    Nighttime: {{ isNight }}
+
+---
+
+## Using Enums in Prompts
+
+Enums output their selected value:
+
+    dangerLevel = "high"
+
+Prompt:
+
+    Danger Level: {{ dangerLevel }}
+
+---
+
+## Using Calculated Variables in Prompts
+
+Calculated variables behave exactly like static variables:
+
+    {{ totalScore }}
+    {{ dangerLevel }}
+    {{ inventory_count }}
+
+Their values are evaluated **before** macro expansion.
+
+---
+
+## Macro Best Practices
+
+### Keep variable names simple
+
+    hp
+    weather
+    dangerLevel
+
+### Avoid long or complex names
+
+    currentEnvironmentalThreatLevelStatusValue
+
+### Use computed variables for formatting
+
+Instead of:
+
+    The danger level is {{ dangerLevel }} and the weather is {{ weather.lower().trim() }}.
+
+Use:
+
+    dangerString = dangerLevel
+    weatherString = weather.lower().trim()
+
+Then:
+
+    The danger level is {{ dangerString }} and the weather is {{ weatherString }}.
+
+### Keep macros out of system prompts unless necessary
+
+Macros are best used in:
+
+- character cards  
+- scenario descriptions  
+- world‑state blocks  
+- user messages  
+- system‑level logic blocks  
+
+---
+
+## Troubleshooting Macro Issues
+
+### Macro shows nothing
+The variable value may be:
+
+- empty string  
+- empty array  
+- false  
+- 0  
+
+This is normal.
+
+### Macro shows “unknown”
+Usually caused by:
+
+- misspelled variable name  
+- variable not defined  
+- variable name conflict  
+- preset not loaded  
+
+### Macro doesn’t update
+Check:
+
+- Is the variable chat‑scoped?  
+- Are you editing the correct chat?  
+- Is the variable computed and failing?  
+
+### Computed variable errors
+If a computed variable fails:
+
+- the macro will output nothing  
+- the Tracker will show an error  
+- fix the expression in the Manager  
+
+---
+
+## Example Prompt Block
+
+Here is a typical world‑state block using macros:
+
+    World State:
+    - Weather: {{ weather }}
+    - Time of Day: {{ timeOfDay }}
+    - Danger Level: {{ dangerLevel }}
+    - Inventory: {{ inventory }}
+    - HP: {{ hp }}
+
+This block will always reflect the latest state.
+
+---
+
+## Example Character Card Integration
+
+    Character Status:
+    Name: {{ name }}
+    Age: {{ age }}
+    Health: {{ hp }}/{{ max_hp }}
+    Mood: {{ mood }}
+    Flags: {{ story_flags }}
+
+This keeps the model aligned with your structured state.
+
+---
+
+## Related Pages
+
+[[Computed Variables]]  
+[[Core Concepts]]  
+[[DSL Expression Guide]]  
+[[Getting Started with the State Engine]]  
+[[Introduction to the State Engine]]  
+[[Home]]
+
+---
