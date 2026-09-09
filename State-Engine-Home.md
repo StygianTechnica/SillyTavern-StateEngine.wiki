@@ -137,7 +137,7 @@ Then move on to:
 
 And finally:
 
-**➡️ Prompt Integration: Using Macros**
+**➡️ [[Prompt Integration: Using Macros]]** 
 
 ---
 
