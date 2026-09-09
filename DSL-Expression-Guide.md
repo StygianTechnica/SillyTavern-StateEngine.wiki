@@ -1,7 +1,7 @@
 # DSL Expression Guide
 
-The State Engine includes a small, safe, deterministic expression language (DSL) used exclusively for **computed variables**.  
-This guide explains the syntax, supported operations, functions, rules, and best practices for writing expressions.
+The State Engine includes a small, deterministic expression language (DSL) used for **computed variables**.  
+This guide documents **only the features actually implemented** in the current State Engine DSL.
 
 If you are creating calculated variables, this page is essential.
 
@@ -12,26 +12,27 @@ If you are creating calculated variables, this page is essential.
 The DSL is a minimal expression language designed to be:
 
 - Deterministic  
-- Side‑effect‑free  
+- Safe  
 - Easy to read  
 - Easy to debug  
-- Safe (no arbitrary code execution)  
 - Purpose‑built for world‑state logic  
 
-It supports arithmetic, boolean logic, comparisons, string operations, array functions, and chaining.
+It supports arithmetic, boolean logic, comparisons, string methods, array functions, and chaining.
 
 ---
 
 ## Referencing Variables
 
-Use the `$variableName` syntax to reference other variables.
+You reference other variables **directly by name**, with **no prefix**.
 
 Examples:
 
-    $strength
-    $dangerLevel
-    $story_flags
-    $weather
+    strength
+    dangerLevel
+    story_flags
+    weather
+    hp
+    inventory
 
 This is different from prompt macros (`{{ variableName }}`), which are used in your messages.
 
@@ -39,86 +40,54 @@ This is different from prompt macros (`{{ variableName }}`), which are used in y
 
 ## Supported Operations
 
-### Arithmetic
+### Arithmetic (numbers only)
 
-    $a + $b
-    $a - $b
-    $a * $b
-    $a / $b
+    a + b
+    a - b
+    a * b
+    a / b
 
 ### Boolean
 
-    $flag && $otherFlag
-    $flag || $otherFlag
-    !$flag
+    flag && otherFlag
+    flag || otherFlag
+    !flag
 
 ### Comparison
 
-    $hp > 10
-    $score == 0
-    $weather == "rainy"
-    $dangerLevel != "low"
+    hp > 10
+    score == 0
+    weather == "rainy"
+    dangerLevel != "low"
 
-### String Operations
+### String Methods (only these three)
 
-    $name.lower()
-    $name.upper()
-    $name.trim()
-    concat($firstName, " ", $lastName)
+    name.lower()
+    name.upper()
+    name.trim()
 
-### Array Operations
+### Array Functions
 
-    length($inventory)
-    contains($inventory, "key")
+    length(inventory)
+    contains(story_flags, "warning")
+
+These are the **only** array functions implemented.
 
 ---
 
 ## Chaining
 
-You can chain operations:
+You can chain string methods:
 
-    $weather.lower().trim()
+    weather.lower().trim()
 
-You can also combine functions:
+You can also combine operations:
 
-    concat($firstName.trim(), " ", $lastName.trim())
+    (strength + dexterity) * 2
 
-Parentheses are allowed:
+Parentheses are allowed for grouping:
 
-    ($a + $b) * 2
-
----
-
-## Functions
-
-### concat(a, b, ...)
-Concatenates strings.
-
-Example:
-
-    concat($firstName, " ", $lastName)
-
-### length(array)
-Returns the number of elements.
-
-Example:
-
-    length($inventory)
-
-### contains(array, value)
-Checks whether an array contains a value.
-
-Example:
-
-    contains($story_flags, "warning")
-
-### lower(), upper(), trim()
-String methods applied to a variable.
-
-Examples:
-
-    $weather.lower()
-    $name.trim()
+    (a + b) * 2
 
 ---
 
@@ -161,27 +130,27 @@ Fix the expression and save again.
 
 ### Character Stats
 
-    $strength + $dexterity
+    strength + dexterity
 
 ### Health System
 
-    ($max_hp - $damage_taken)
+    (max_hp - damage_taken)
 
 ### Inventory Count
 
-    length($inventory)
+    length(inventory)
 
 ### Danger Level
 
-    ($enemy_count * 2) + ($isNight ? 5 : 0)
-
-### Full Name
-
-    concat($firstName, " ", $lastName)
+    (enemy_count * 2) + (isNight ? 5 : 0)
 
 ### Cleaned Weather String
 
-    $weather.lower().trim()
+    weather.lower().trim()
+
+### Boolean Logic
+
+    isNight && isRaining
 
 ---
 
@@ -192,7 +161,6 @@ Fix the expression and save again.
 - Use descriptive variable names  
 - Avoid circular dependencies  
 - Validate expressions in the Manager  
-- Prefer `concat()` for building strings  
 - Use parentheses for clarity  
 
 ---
