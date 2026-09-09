@@ -1,4 +1,4 @@
-# State Engine Extension — Home
+# State Engine Extension
 
 Welcome to the **State Engine** documentation hub.  
 This wiki is your complete guide to understanding, configuring, and mastering the State Engine extension for SillyTavern.
