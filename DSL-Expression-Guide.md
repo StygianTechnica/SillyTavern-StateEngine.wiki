@@ -1,195 +1,249 @@
-# DSL Expression Guide
+    # DSL Expression Guide
 
-The State Engine includes a small, deterministic expression language (DSL) used for **computed variables**.  
-This guide documents **only the features actually implemented** in the current State Engine DSL.
+    The State Engine includes a small, deterministic expression language (DSL) used for computed variables.
+    This guide documents only the features actually implemented in the current State Engine DSL.
 
-If you are creating calculated variables, this page is essential.
+    If you are creating calculated variables, this page is essential.
 
----
+    ------------------------------------------------------------------------------
 
-## What the DSL Is
+    ## What the DSL Is
 
-The DSL is a minimal expression language designed to be:
+    The DSL is a minimal expression language designed to be:
 
-- Deterministic  
-- Safe  
-- Easy to read  
-- Easy to debug  
-- Purpose‑built for world‑state logic  
+        • Deterministic
+        • Safe
+        • Easy to read
+        • Easy to debug
+        • Purpose‑built for world‑state logic
 
-It supports arithmetic, boolean logic, comparisons, string methods, array functions, chaining, and conditional expressions.
+    It supports arithmetic, boolean logic, comparisons, string methods, array functions,
+    chaining, conditional expressions, and built‑in functions.
 
----
+    ------------------------------------------------------------------------------
 
-## Referencing Variables
+    ## Referencing Variables
 
-You reference other variables **directly by name**, with **no prefix**.
+    You reference other variables directly by name, with no prefix.
 
-Examples:
+        strength
+        dangerLevel
+        story_flags
+        weather
+        hp
+        inventory
 
-    strength
-    dangerLevel
-    story_flags
-    weather
-    hp
-    inventory
+    This is different from prompt macros ({{ variableName }}), which are used in your messages.
 
-This is different from prompt macros (`{{ variableName }}`), which are used in your messages.
+    ------------------------------------------------------------------------------
 
----
+    ## Supported Operations
 
-## Supported Operations
+    ### Arithmetic (numbers only)
 
-### Arithmetic (numbers only)
+        a + b
+        a - b
+        a * b
+        a / b
 
-    a + b
-    a - b
-    a * b
-    a / b
+    ### Boolean
 
-### Boolean
+        flag && otherFlag
+        flag || otherFlag
+        !flag
 
-    flag && otherFlag
-    flag || otherFlag
-    !flag
+    ### Comparison
 
-### Comparison
+        hp > 10
+        score == 0
+        weather == "rainy"
+        dangerLevel != "low"
 
-    hp > 10
-    score == 0
-    weather == "rainy"
-    dangerLevel != "low"
+    ### Conditional (Ternary)
 
-### Conditional (Ternary)
+        condition ? valueIfTrue : valueIfFalse
 
-    condition ? valueIfTrue : valueIfFalse
+    Rules:
 
-Rules:
+        • condition must evaluate to a boolean
+        • Only the selected branch is evaluated
+        • Both branches must be valid expressions
+        • Nested ternaries must be parenthesized:
 
-- `condition` must evaluate to a boolean  
-- Only the selected branch is used as the final value  
-- Both branches must be valid expressions  
-- Nested ternaries are supported, but **inner ternaries must be parenthesized**:
+              a ? "A" : (b ? "B" : "C")
 
-      a ? "A" : (b ? "B" : "C")
+    ### String Methods (only these three)
 
-### String Methods (only these three)
+        name.lower()
+        name.upper()
+        name.trim()
 
-    name.lower()
-    name.upper()
-    name.trim()
+    ### Array Functions
 
-### Array Functions
+        length(inventory)
+        contains(story_flags, "warning")
 
-    length(inventory)
-    contains(story_flags, "warning")
+    These are the only array functions implemented.
 
-These are the **only** array functions implemented.
+    ------------------------------------------------------------------------------
 
----
+    ## Built‑In Functions
 
-## Chaining
+    ### rand(n, trigger?)
 
-You can chain string methods:
+    Returns a random integer in the range 1..n.
 
-    weather.lower().trim()
+        rand(20)
+        rand(diceSize)
+        rand(20, rollTrigger)
+        rand(diceSize, rollTrigger)
 
-You can also combine operations:
+    #### Rules
 
-    (strength + dexterity) * 2
+        • n must evaluate to a positive integer
+        • trigger is optional
+        • If provided, trigger must evaluate to a boolean
+        • rand() is pure:
+            – no side effects
+            – re‑evaluates only when its dependencies change
+        • If both arguments are literals, the value never changes
 
-Parentheses are allowed for grouping:
+    #### Dependency Behavior
 
-    (a + b) * 2
+    A variable using rand() must declare all identifiers used inside it:
 
----
+        expression: "rand(diceSize, rollTrigger)"
+        dependencies: ["diceSize", "rollTrigger"]
 
-## Type Rules
+    The random value re‑rolls when:
 
-The DSL enforces strict typing:
+        • n changes
+        • trigger changes
 
-- Arithmetic requires numbers  
-- Boolean operations require booleans  
-- String methods require strings  
-- Array functions require arrays  
-- Comparisons require compatible types  
-- Ternary conditions require booleans  
+    #### Examples
 
-No implicit type coercion is performed.
+        rand(6)
+        rand(diceSize)
+        rand(20, rollTrigger)
+        rand(20, (roundNumber % 2 == 0))
+        rand(weatherDice, weatherPulse)
 
-If types mismatch, evaluation fails.
+    ------------------------------------------------------------------------------
 
----
+    ## Chaining
 
-## Error Handling
+        weather.lower().trim()
 
-If an expression fails:
+        (strength + dexterity) * 2
 
-- The Tracker shows a red error banner  
-- The Manager keeps the editor open  
-- The console logs the underlying issue  
+        (a + b) * 2
 
-Common errors:
+    ------------------------------------------------------------------------------
 
-- Referencing a variable that doesn’t exist  
-- Type mismatches  
-- Using unsupported operations  
-- Dependency cycles  
-- Ternary condition not boolean  
-- Invalid nested ternary without parentheses  
+    ## Type Rules
 
-Fix the expression and save again.
+    The DSL enforces strict typing:
 
----
+        • Arithmetic requires numbers
+        • Boolean operations require booleans
+        • String methods require strings
+        • Array functions require arrays
+        • Comparisons require compatible types
+        • Ternary conditions require booleans
+        • rand() requires:
+            – n → positive integer
+            – trigger → boolean (if provided)
 
-## Examples
+    No implicit type coercion is performed.
 
-### Character Stats
+    If types mismatch, evaluation fails.
 
-    strength + dexterity
+    ------------------------------------------------------------------------------
 
-### Health System
+    ## Error Handling
 
-    (max_hp - damage_taken)
+    If an expression fails:
 
-### Inventory Count
+        • The Tracker shows a red error banner
+        • The Manager keeps the editor open
+        • The console logs the underlying issue
 
-    length(inventory)
+    Common errors:
 
-### Danger Level (with ternary)
+        • Referencing a variable that doesn’t exist
+        • Type mismatches
+        • Using unsupported operations
+        • Dependency cycles
+        • Ternary condition not boolean
+        • Invalid nested ternary without parentheses
+        • rand() argument count not 1 or 2
+        • rand() first argument not a positive integer
+        • rand() second argument not boolean
 
-    isNight ? 5 : 0
+    Fix the expression and save again.
 
-### Nested Ternary (requires parentheses)
+    ------------------------------------------------------------------------------
 
-    tier = isOpen ? "A" : (isReady ? "B" : "C")
+    ## Examples
 
-### Cleaned Weather String
+    ### Character Stats
 
-    weather.lower().trim()
+        strength + dexterity
 
-### Boolean Logic
+    ### Health System
 
-    isNight && isRaining
+        (max_hp - damage_taken)
 
----
+    ### Inventory Count
 
-## Best Practices
+        length(inventory)
 
-- Keep expressions simple  
-- Break complex logic into multiple computed variables  
-- Use descriptive variable names  
-- Avoid circular dependencies  
-- Validate expressions in the Manager  
-- Use parentheses for clarity, especially with nested ternaries  
+    ### Danger Level (with ternary)
 
----
+        isNight ? 5 : 0
 
-## Related Pages
+    ### Nested Ternary (requires parentheses)
 
-[[Computed Variables]]  
-[[Getting Started with the State Engine]]  
-[[Introduction to the State Engine]]  
-[[Home]]
+        tier = isOpen ? "A" : (isReady ? "B" : "C")
 
----
+    ### Cleaned Weather String
+
+        weather.lower().trim()
+
+    ### Boolean Logic
+
+        isNight && isRaining
+
+    ### Random Dice Roll
+
+        rand(20)
+
+    ### Random Dice Roll with Trigger
+
+        rand(20, rollTrigger)
+
+    ### Every Other Round
+
+        rand(20, (roundNumber % 2 == 0))
+
+    ------------------------------------------------------------------------------
+
+    ## Best Practices
+
+        • Keep expressions simple
+        • Break complex logic into multiple computed variables
+        • Use descriptive variable names
+        • Avoid circular dependencies
+        • Validate expressions in the Manager
+        • Use parentheses for clarity
+        • Use rand() triggers to control re‑roll timing
+        • Avoid placing randomness directly inside deeply nested expressions
+
+    ------------------------------------------------------------------------------
+
+    ## Related Pages
+
+        Computed Variables
+        Getting Started with the State Engine
+        Introduction to the State Engine
+        Home
