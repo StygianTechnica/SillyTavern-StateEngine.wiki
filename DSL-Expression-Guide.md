@@ -17,7 +17,7 @@ The DSL is a minimal expression language designed to be:
 - Easy to debug  
 - Purpose‑built for world‑state logic  
 
-It supports arithmetic, boolean logic, comparisons, string methods, array functions, and chaining.
+It supports arithmetic, boolean logic, comparisons, string methods, array functions, chaining, and conditional expressions.
 
 ---
 
@@ -60,6 +60,19 @@ This is different from prompt macros (`{{ variableName }}`), which are used in y
     weather == "rainy"
     dangerLevel != "low"
 
+### Conditional (Ternary)
+
+    condition ? valueIfTrue : valueIfFalse
+
+Rules:
+
+- `condition` must evaluate to a boolean  
+- Only the selected branch is used as the final value  
+- Both branches must be valid expressions  
+- Nested ternaries are supported, but **inner ternaries must be parenthesized**:
+
+      a ? "A" : (b ? "B" : "C")
+
 ### String Methods (only these three)
 
     name.lower()
@@ -100,6 +113,7 @@ The DSL enforces strict typing:
 - String methods require strings  
 - Array functions require arrays  
 - Comparisons require compatible types  
+- Ternary conditions require booleans  
 
 No implicit type coercion is performed.
 
@@ -121,6 +135,8 @@ Common errors:
 - Type mismatches  
 - Using unsupported operations  
 - Dependency cycles  
+- Ternary condition not boolean  
+- Invalid nested ternary without parentheses  
 
 Fix the expression and save again.
 
@@ -140,9 +156,13 @@ Fix the expression and save again.
 
     length(inventory)
 
-### Danger Level
+### Danger Level (with ternary)
 
-    (enemy_count * 2) + (isNight ? 5 : 0)
+    isNight ? 5 : 0
+
+### Nested Ternary (requires parentheses)
+
+    tier = isOpen ? "A" : (isReady ? "B" : "C")
 
 ### Cleaned Weather String
 
@@ -161,7 +181,7 @@ Fix the expression and save again.
 - Use descriptive variable names  
 - Avoid circular dependencies  
 - Validate expressions in the Manager  
-- Use parentheses for clarity  
+- Use parentheses for clarity, especially with nested ternaries  
 
 ---
 
