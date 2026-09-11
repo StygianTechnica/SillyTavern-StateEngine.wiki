@@ -24,16 +24,16 @@
 
     ## Referencing Variables
 
-    You reference other variables directly by name, with no prefix.
+    You reference other variables by their fully‑qualified names:
 
-        strength
-        dangerLevel
-        story_flags
-        weather
-        hp
-        inventory
+        se.strength
+        se.dangerLevel
+        se.storyFlags
+        se.weather
+        se.hp
+        se.inventory
 
-    This is different from prompt macros ({{ variableName }}), which are used in your messages.
+    This is different from prompt macros ({{ se.variableName }}), which are used in your messages.
 
     ------------------------------------------------------------------------------
 
@@ -41,23 +41,23 @@
 
     ### Arithmetic (numbers only)
 
-        a + b
-        a - b
-        a * b
-        a / b
+        se.a + se.b
+        se.a - se.b
+        se.a * se.b
+        se.a / se.b
 
     ### Boolean
 
-        flag && otherFlag
-        flag || otherFlag
-        !flag
+        se.flag && se.otherFlag
+        se.flag || se.otherFlag
+        !se.flag
 
     ### Comparison
 
-        hp > 10
-        score == 0
-        weather == "rainy"
-        dangerLevel != "low"
+        se.hp > 10
+        se.score == 0
+        se.weather == "rainy"
+        se.dangerLevel != "low"
 
     ### Conditional (Ternary)
 
@@ -70,18 +70,18 @@
         • Both branches must be valid expressions
         • Nested ternaries must be parenthesized:
 
-              a ? "A" : (b ? "B" : "C")
+              se.a ? "A" : (se.b ? "B" : "C")
 
     ### String Methods (only these three)
 
-        name.lower()
-        name.upper()
-        name.trim()
+        se.name.lower()
+        se.name.upper()
+        se.name.trim()
 
     ### Array Functions
 
-        length(inventory)
-        contains(story_flags, "warning")
+        length(se.inventory)
+        contains(se.storyFlags, "warning")
 
     These are the only array functions implemented.
 
@@ -94,9 +94,9 @@
     Returns a random integer in the range 1..n.
 
         rand(20)
-        rand(diceSize)
-        rand(20, rollTrigger)
-        rand(diceSize, rollTrigger)
+        rand(se.diceSize)
+        rand(20, se.rollTrigger)
+        rand(se.diceSize, se.rollTrigger)
 
     #### Rules
 
@@ -112,8 +112,8 @@
 
     A variable using rand() must declare all identifiers used inside it:
 
-        expression: "rand(diceSize, rollTrigger)"
-        dependencies: ["diceSize", "rollTrigger"]
+        expression: "rand(se.diceSize, se.rollTrigger)"
+        dependencies: ["se.diceSize", "se.rollTrigger"]
 
     The random value re‑rolls when:
 
@@ -123,20 +123,20 @@
     #### Examples
 
         rand(6)
-        rand(diceSize)
-        rand(20, rollTrigger)
-        rand(20, (roundNumber % 2 == 0))
-        rand(weatherDice, weatherPulse)
+        rand(se.diceSize)
+        rand(20, se.rollTrigger)
+        rand(20, (se.roundNumber % 2 == 0))
+        rand(se.weatherDice, se.weatherPulse)
 
     ------------------------------------------------------------------------------
 
     ## Chaining
 
-        weather.lower().trim()
+        se.weather.lower().trim()
 
-        (strength + dexterity) * 2
+        (se.strength + se.dexterity) * 2
 
-        (a + b) * 2
+        (se.a + se.b) * 2
 
     ------------------------------------------------------------------------------
 
@@ -188,31 +188,31 @@
 
     ### Character Stats
 
-        strength + dexterity
+        se.strength + se.dexterity
 
     ### Health System
 
-        (max_hp - damage_taken)
+        (se.maxHp - se.damageTaken)
 
     ### Inventory Count
 
-        length(inventory)
+        length(se.inventory)
 
     ### Danger Level (with ternary)
 
-        isNight ? 5 : 0
+        se.isNight ? 5 : 0
 
     ### Nested Ternary (requires parentheses)
 
-        tier = isOpen ? "A" : (isReady ? "B" : "C")
+        se.tier = se.isOpen ? "A" : (se.isReady ? "B" : "C")
 
     ### Cleaned Weather String
 
-        weather.lower().trim()
+        se.weather.lower().trim()
 
     ### Boolean Logic
 
-        isNight && isRaining
+        se.isNight && se.isRaining
 
     ### Random Dice Roll
 
@@ -220,11 +220,11 @@
 
     ### Random Dice Roll with Trigger
 
-        rand(20, rollTrigger)
+        rand(20, se.rollTrigger)
 
     ### Every Other Round
 
-        rand(20, (roundNumber % 2 == 0))
+        rand(20, (se.roundNumber % 2 == 0))
 
     ------------------------------------------------------------------------------
 
