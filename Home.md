@@ -79,6 +79,7 @@ Use the sidebar to explore all available pages, or jump directly to:
 - [[DSL Expression Guide]]  
 - [[Tracker UI]]  
 - [[Manager UI]]  
+- [[API Reference]]
 - [[FAQ]]  
 - [Changelog](https://github.com/StygianTechnica/SillyTavern-StateEngine/commits/main)
 
