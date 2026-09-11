@@ -9,7 +9,7 @@ Understanding variable types is essential for designing clean, predictable world
 
 ## Variable Names
 
-Ids for variables will automatically be prefixed by a namespace which is defined by the preset it is a part of.  The default prefix for state engine presets is 'se'.  Extensions that access the state engine through the API may have different prefixes.  
+Ids for variables will automatically be prefixed by a namespace which is defined by the preset it is a part of.  The default prefix for state engine presets is 'se'.  Extensions that access the state engine through the API may have different prefixes.  Refer to the [[API Reference]] for more detail.
 
     namespace.variableName
 
