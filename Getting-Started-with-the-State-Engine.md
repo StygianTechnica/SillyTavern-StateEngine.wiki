@@ -69,13 +69,13 @@ These changes take effect immediately.
 
 Use macros to reference variable values inside your prompts:
 
-    {{ variableName }}
+    {{ se.variableName }}
 
 Examples:
 
-    The weather is currently {{ weather }}.
-    Your HP is {{ hp }}.
-    You are carrying {{ inventory_count }} items.
+    The weather is currently {{ se.weather }}.
+    Your HP is {{ se.hp }}.
+    You are carrying {{ se.inventory_count }} items.
 
 Macros update automatically whenever the variable changes.
 
