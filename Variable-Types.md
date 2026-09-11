@@ -28,9 +28,9 @@ A string stores text.
 
 Examples:
 
-    weather = "foggy"
-    name = "Arden"
-    mood = "tired"
+    se.weather = "foggy"
+    se.name = "Arden"
+    se.mood = "tired"
 
 ### Editing
 Strings can be edited directly in the Tracker.
@@ -56,9 +56,9 @@ A number stores numeric values.
 
 Examples:
 
-    hp = 12
-    max_hp = 20
-    enemy_count = 3
+    se.hp = 12
+    se.max_hp = 20
+    se.enemy_count = 3
 
 ### Editing
 Numbers can be edited directly in the Tracker.
@@ -85,8 +85,8 @@ A boolean stores either `true` or `false`.
 
 Examples:
 
-    isNight = true
-    hasKey = false
+    se.isNight = true
+    se.hasKey = false
 
 ### Editing
 Booleans toggle with a click in the Tracker.
@@ -111,8 +111,8 @@ An array stores a list of values.
 
 Examples:
 
-    inventory = ["rope", "torch"]
-    story_flags = ["warning", "fog"]
+    se.inventory = ["rope", "torch"]
+    se.story_flags = ["warning", "fog"]
 
 ### Editing
 Arrays have a dedicated editor in the Tracker.
@@ -138,8 +138,8 @@ An enum stores one value chosen from a predefined list.
 
 Example definition:
 
-    dangerLevel = "low"
-    enum options: ["low", "medium", "high"]
+    se.dangerLevel = "low"
+    enum se.options: ["low", "medium", "high"]
 
 ### Editing
 Enums use a dropdown selector in the Tracker.
@@ -162,7 +162,7 @@ A calculated variable derives its value from an expression.
 
 Example:
 
-    dangerLevel = (enemy_count * 2) + (isNight ? 5 : 0)
+    se.dangerLevel = (se.enemy_count * 2) + (se.isNight ? 5 : 0)
 
 ### Editing
 Calculated variables **cannot** be edited manually.  
