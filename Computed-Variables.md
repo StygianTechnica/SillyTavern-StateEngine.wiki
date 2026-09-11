@@ -30,18 +30,18 @@ They are ideal for building **derived values**, **game mechanics**, **story logi
 
 ## Referencing Other Variables
 
-Inside a computed variable expression, you reference other variables using:
+Inside a computed variable expression, you reference other variables using their **fully‑qualified names**:
 
-    $variableName
+    namespace.variableName
 
 Examples:
 
-    $strength
-    $dangerLevel
-    $story_flags
-    $weather
+    se.strength
+    se.dangerLevel
+    se.storyFlags
+    se.weather
 
-This is different from prompt macros (`{{ variableName }}`), which are used in your actual messages.
+This is different from prompt macros (`{{ se.variableName }}`), which are used in your actual messages.
 
 ---
 
@@ -52,34 +52,34 @@ It supports arithmetic, boolean logic, string operations, array functions, and c
 
 ### Arithmetic
 
-    $a + $b
-    $a - $b
-    $a * $b
-    $a / $b
+    se.a + se.b
+    se.a - se.b
+    se.a * se.b
+    se.a / se.b
 
 ### Boolean
 
-    $flag && $otherFlag
-    $flag || $otherFlag
-    !$flag
+    se.flag && se.otherFlag
+    se.flag || se.otherFlag
+    !se.flag
 
 ### Comparison
 
-    $hp > 10
-    $score == 0
-    $weather == "rainy"
+    se.hp > 10
+    se.score == 0
+    se.weather == "rainy"
 
 ### String Operations
 
-    $name.lower()
-    $name.upper()
-    $name.trim()
-    concat($firstName, " ", $lastName)
+    se.name.lower()
+    se.name.upper()
+    se.name.trim()
+    concat(se.firstName, " ", se.lastName)
 
 ### Array Operations
 
-    length($inventory)
-    contains($inventory, "key")
+    length(se.inventory)
+    contains(se.inventory, "key")
 
 ---
 
@@ -87,15 +87,15 @@ It supports arithmetic, boolean logic, string operations, array functions, and c
 
 You can chain operations together:
 
-    $weather.lower().trim()
+    se.weather.lower().trim()
 
 You can also combine functions:
 
-    concat($firstName.trim(), " ", $lastName.trim())
+    concat(se.firstName.trim(), " ", se.lastName.trim())
 
 Parentheses are allowed for grouping:
 
-    ($a + $b) * 2
+    (se.a + se.b) * 2
 
 ---
 
@@ -119,23 +119,23 @@ String methods applied to a variable.
 
 ### Character Stats
 
-    $strength + $dexterity
+    se.strength + se.dexterity
 
 ### Health System
 
-    ($max_hp - $damage_taken)
+    (se.maxHp - se.damageTaken)
 
 ### Inventory Count
 
-    length($inventory)
+    length(se.inventory)
 
 ### Danger Level
 
-    ($enemy_count * 2) + ($isNight ? 5 : 0)
+    (se.enemyCount * 2) + (se.isNight ? 5 : 0)
 
 ### Full Name
 
-    concat($firstName, " ", $lastName)
+    concat(se.firstName, " ", se.lastName)
 
 ---
 
