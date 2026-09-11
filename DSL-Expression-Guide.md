@@ -243,7 +243,7 @@
 
     ## Related Pages
 
-        Computed Variables
-        Getting Started with the State Engine
-        Introduction to the State Engine
-        Home
+       [[Computed Variables]]
+       [[Getting Started with the State Engine]]
+       [[Introduction to the State Engine]]
+       [[Home]]
