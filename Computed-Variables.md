@@ -36,12 +36,12 @@ Inside a computed variable expression, you reference other variables using their
 
 Examples:
 
-    se.strength
-    se.dangerLevel
-    se.storyFlags
-    se.weather
+    se__strength
+    se__dangerLevel
+    se__storyFlags
+    se__weather
 
-This is different from prompt macros (`{{ se.variableName }}`), which are used in your actual messages.
+This is different from prompt macros (`{{ se__variableName }}`), which are used in your actual messages.
 
 ---
 
@@ -52,34 +52,34 @@ It supports arithmetic, boolean logic, string operations, array functions, and c
 
 ### Arithmetic
 
-    se.a + se.b
-    se.a - se.b
-    se.a * se.b
-    se.a / se.b
+    se__a + se__b
+    se__a - se__b
+    se__a * se__b
+    se__a / se__b
 
 ### Boolean
 
-    se.flag && se.otherFlag
-    se.flag || se.otherFlag
-    !se.flag
+    se__flag && se__otherFlag
+    se__flag || se__otherFlag
+    !se__flag
 
 ### Comparison
 
-    se.hp > 10
-    se.score == 0
-    se.weather == "rainy"
+    se__hp > 10
+    se__score == 0
+    se__weather == "rainy"
 
 ### String Operations
 
-    se.name.lower()
-    se.name.upper()
-    se.name.trim()
-    concat(se.firstName, " ", se.lastName)
+    se__name.lower()
+    se__name.upper()
+    se__name.trim()
+    concat(se__firstName, " ", se__lastName)
 
 ### Array Operations
 
-    length(se.inventory)
-    contains(se.inventory, "key")
+    length(se__inventory)
+    contains(se__inventory, "key")
 
 ---
 
@@ -87,15 +87,15 @@ It supports arithmetic, boolean logic, string operations, array functions, and c
 
 You can chain operations together:
 
-    se.weather.lower().trim()
+    se__weather.lower().trim()
 
 You can also combine functions:
 
-    concat(se.firstName.trim(), " ", se.lastName.trim())
+    concat(se__firstName.trim(), " ", se__lastName.trim())
 
 Parentheses are allowed for grouping:
 
-    (se.a + se.b) * 2
+    (se__a + se__b) * 2
 
 ---
 
@@ -119,23 +119,23 @@ String methods applied to a variable.
 
 ### Character Stats
 
-    se.strength + se.dexterity
+    se__strength + se__dexterity
 
 ### Health System
 
-    (se.maxHp - se.damageTaken)
+    (se__maxHp - se__damageTaken)
 
 ### Inventory Count
 
-    length(se.inventory)
+    length(se__inventory)
 
 ### Danger Level
 
-    (se.enemyCount * 2) + (se.isNight ? 5 : 0)
+    (se__enemyCount * 2) + (se__isNight ? 5 : 0)
 
 ### Full Name
 
-    concat(se.firstName, " ", se.lastName)
+    concat(se__firstName, " ", se__lastName)
 
 ---
 
