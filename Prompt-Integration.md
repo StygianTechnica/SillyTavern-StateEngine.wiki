@@ -12,7 +12,7 @@ Prompt Integration is the process of embedding State Engine variable values dire
 
 When you write:
 
-    {{ se.variableName }}
+    {{ se__variableName }}
 
 The State Engine replaces that macro with the **current value** of the variable at the moment the prompt is sent.
 
@@ -24,13 +24,13 @@ This allows your prompts to reflect live world‑state.
 
 Macros use the standard SillyTavern format:
 
-    {{ se.variableName }}
+    {{ se__variableName }}
 
 Examples:
 
-    The weather is {{ se.weather }}.
-    Your current HP is {{ se.hp }}.
-    You are carrying {{ se.inventory_count }} items.
+    The weather is {{ se__weather }}.
+    Your current HP is {{ se__hp }}.
+    You are carrying {{ se__inventory_count }} items.
 
 Macros work for **all variable types**:
 
@@ -47,7 +47,7 @@ Macros work for **all variable types**:
 
 When you send a message:
 
-1. SillyTavern scans your prompt for `{{ se.variableName }}`  
+1. SillyTavern scans your prompt for `{{ se__variableName }}`  
 2. The State Engine provides the current value of that variable  
 3. SillyTavern replaces the macro with the value  
 4. The final prompt is sent to the model  
@@ -78,7 +78,7 @@ If a computed variable changes:
 
 Arrays are inserted as JSON‑style lists:
 
-    {{ se.inventory }}
+    {{ se__inventory }}
 
 Example output:
 
@@ -86,11 +86,11 @@ Example output:
 
 If you want a formatted list, create a computed variable that produces a string:
 
-    se.inventory_string = se.inventory.join(", ")
+    se__inventory_string = se__inventory.join(", ")
 
 Then use:
 
-    {{ se.inventory_string }}
+    {{ se__inventory_string }}
 
 ---
 
@@ -103,7 +103,7 @@ Booleans output as:
 
 Example:
 
-    Nighttime: {{ se.isNight }}
+    Nighttime: {{ se__isNight }}
 
 ---
 
@@ -111,11 +111,11 @@ Example:
 
 Enums output their selected value:
 
-    se.dangerLevel = "high"
+    se__dangerLevel = "high"
 
 Prompt:
 
-    Danger Level: {{ se.dangerLevel }}
+    Danger Level: {{ se__dangerLevel }}
 
 ---
 
@@ -123,9 +123,9 @@ Prompt:
 
 Calculated variables behave exactly like static variables:
 
-    {{ se.totalScore }}
-    {{ se.dangerLevel }}
-    {{ se.inventory_count }}
+    {{ se__totalScore }}
+    {{ se__dangerLevel }}
+    {{ se__inventory_count }}
 
 Their values are evaluated **before** macro expansion.
 
@@ -135,28 +135,28 @@ Their values are evaluated **before** macro expansion.
 
 ### Keep variable names simple
 
-    se.hp
-    se.weather
-    se.dangerLevel
+    se__hp
+    se__weather
+    se__dangerLevel
 
 ### Avoid long or complex names
 
-    se.currentEnvironmentalThreatLevelStatusValue
+    se__currentEnvironmentalThreatLevelStatusValue
 
 ### Use computed variables for formatting
 
 Instead of:
 
-    The danger level is {{ se.dangerLevel }} and the weather is {{ se.weather.lower().trim() }}.
+    The danger level is {{ se__dangerLevel }} and the weather is {{ se__weather.lower().trim() }}.
 
 Use:
 
-    se.dangerString = se.dangerLevel
-    se.weatherString = se.weather.lower().trim()
+    se__dangerString = se__dangerLevel
+    se__weatherString = se__weather.lower().trim()
 
 Then:
 
-    The danger level is {{ se.dangerString }} and the weather is {{ se.weatherString }}.
+    The danger level is {{ se__dangerString }} and the weather is {{ se__weatherString }}.
 
 ### Keep macros out of system prompts unless necessary
 
@@ -211,11 +211,11 @@ If a computed variable fails:
 Here is a typical world‑state block using macros:
 
     World State:
-    - Weather: {{ se.weather }}
-    - Time of Day: {{ se.timeOfDay }}
-    - Danger Level: {{ se.dangerLevel }}
-    - Inventory: {{ se.inventory }}
-    - HP: {{ se.hp }}
+    - Weather: {{ se__weather }}
+    - Time of Day: {{ se__timeOfDay }}
+    - Danger Level: {{ se__dangerLevel }}
+    - Inventory: {{ se__inventory }}
+    - HP: {{ se__hp }}
 
 This block will always reflect the latest state.
 
@@ -224,11 +224,11 @@ This block will always reflect the latest state.
 ## Example Character Card Integration
 
     Character Status:
-    Name: {{ se.name }}
-    Age: {{ se.age }}
-    Health: {{ se.hp }}/{{ se.max_hp }}
-    Mood: {{ se.mood }}
-    Flags: {{ se.story_flags }}
+    Name: {{ se__name }}
+    Age: {{ se__age }}
+    Health: {{ se__hp }}/{{ se__max_hp }}
+    Mood: {{ se__mood }}
+    Flags: {{ se__story_flags }}
 
 This keeps the model aligned with your structured state.
 
