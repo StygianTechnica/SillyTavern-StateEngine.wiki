@@ -13,11 +13,11 @@ In the State Engine, **state** refers to any piece of information that describes
 
 Examples:
 
-    se.weather = "foggy"
-    se.hp = 12
-    se.inventory = ["rope", "torch"]
-    se.dangerLevel = "high"
-    se.isNight = true
+    se__weather = "foggy"
+    se__hp = 12
+    se__inventory = ["rope", "torch"]
+    se__dangerLevel = "high"
+    se__isNight = true
 
 State is stored in **variables**, and variables are the building blocks of everything the engine does.
 
@@ -63,9 +63,9 @@ These variables store a value directly.
 
 Examples:
 
-    se.hp = 12
-    se.weather = "rainy"
-    se.isNight = false
+    se__hp = 12
+    se__weather = "rainy"
+    se__isNight = false
 
 They can be edited manually in the Tracker.
 
@@ -74,7 +74,7 @@ These variables derive their value from other variables using an expression.
 
 Example:
 
-    se.dangerLevel = (se.enemy_count * 2) + (se.isNight ? 5 : 0)
+    se__dangerLevel = (se__enemy_count * 2) + (se__isNight ? 5 : 0)
 
 They cannot be edited manually.  
 They update automatically whenever dependencies change.
