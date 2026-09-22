@@ -19,7 +19,6 @@ The API layer provides:
 - Calendar definition & formatting
 - Namespaced event registration & dispatch
 - Dependency graph introspection
-- Variable batching (prompt scoping)
 - Extension registration, discovery & capability graph
 - A shared notification surface
 - Independent preset execution & scheduling
@@ -224,23 +223,7 @@ Every variable (in the same namespace) whose `dependencies` list includes this o
 
 ---------------------------------------------------------------------
 
-## 9. Batching (Prompt Scoping)
-`src/api/batching.js`
-
-A BATCH is not a folder or a preset — it's which variables appear together in ONE prompt. Every variable belongs to exactly one batch (`def.batch`, default `"core"`). The main per‑message prompted update only ever asks about batch `"core"`; a datetime variable defaults into its own `"time"` batch instead. Assigning a variable to any other batch keeps it out of the main prompt entirely — this is how an extension builds its own, separately‑scoped prompt (independent presets, Section 12, read a preset's own configured batch the same way).
-
-assignBatch(extensionId, instanceId, variableName, batchName)
-Moves one of YOUR variables (local or fully‑qualified name accepted) into `batchName`. Identity resolved via your own namespace — there is no namespace argument.
-
-removeBatch(extensionId, instanceId, variableName)
-Puts it back in `"core"`.
-
-getBatch(batchName, chatId) / getBatches(chatId) / batchPrompt(batchName, chatId)
-Reads — open to any caller, no identity required (batches span every extension's active variables for a chat by design, since a prompt is assembled per chat, not per namespace). `batchPrompt` returns a ready‑to‑embed text block (`### BATCHNAME` + one `name = JSON` line per variable), or `''` if the batch has nothing active for that chat.
-
----------------------------------------------------------------------
-
-## 10. Extension Capability Graph
+## 9. Extension Capability Graph
 `src/api/capability-graph.js`
 
 A lightweight discovery layer, separate from registration (Section 4): what an extension PROVIDES and what it DEPENDS ON, as plain capability strings (`"ui.panel"`, `"data.inventory"`) — nothing here checks that a dependency's provider actually exists; that's for a consumer to resolve.
@@ -256,7 +239,7 @@ Targeted lookups over the same data. No identity required — discovery is open.
 
 ---------------------------------------------------------------------
 
-## 11. Notification API
+## 10. Notification API
 `src/api/notification-api.js`
 
 One shared surface for an extension to show an actionable message to the user (behind a single button in the chat UI, and in a panel) without building its own UI for it.
@@ -278,7 +261,7 @@ What the notification panel calls when clicked — open to any caller, returns a
 
 ---------------------------------------------------------------------
 
-## 12. Independent Presets API
+## 11. Independent Presets API
 `src/api/independent-presets.js`
 
 An "independent" preset runs its own prompted update on demand (or on a schedule) instead of participating in the standard per‑message flow — its own connection profile, temperature, header/rules text, variable batch, and context.
@@ -289,7 +272,7 @@ CRUD built on top of the ordinary Preset API (Section 5) plus the independent‑
 configureIndependentPreset(extensionId, instanceId, namespace, name, config)
 `config: { connectionProfileId?, temperature?, maxTokens?, promptedHeader?, promptedRules?, batch?, enabled?, historyLimit? }`. Merges into the existing config.
 
-### 12.1 Context modes
+### 11.1 Context modes
 
 updateIndependentPresetContext(extensionId, instanceId, namespace, name, context)
 Its own entry point (not part of `configureIndependentPreset`'s generic merge), because `context` is never interpreted, validated, or mutated — it's handed to the model as-is.
@@ -297,12 +280,12 @@ Its own entry point (not part of `configureIndependentPreset`'s generic merge), 
 independentContextMode(config) / isEmptyIndependentContext(context)
 Resolves which of the three modes applies: `'extension'` (a non-empty `context` was set — used verbatim as the prompt context), `'chat-history'` (the default — the ordinary recent‑messages transcript is used, same as the main prompted update), or `'empty'` (`context` was explicitly set to `null`/`{}` — no context section at all).
 
-### 12.2 Scheduling
+### 11.2 Scheduling
 
 updateIndependentPresetSchedule(extensionId, instanceId, namespace, name, schedule)
 `schedule: { enabled, mode, value, calendar?, repeat? }`. `mode` is `"interval"` (repeats every duration), `"atTime"` (a specific moment, once unless `repeat: true`), `"delay"` (once, after a duration), or `"repeat"` (always recomputes the next future occurrence). `value` is a natural‑language time expression through the same parser datetime variables use — including semantic time‑of‑day words. `nextRun` is engine‑managed and never accepted from a caller. A real 30‑second timer plus a per‑message check run due schedules automatically; nothing further to call once a schedule is enabled. (A fifth mode from the original design, "threshold" — run when a variable crosses a value — remains unimplemented; it needs a comparison expression language this schema doesn't define yet.)
 
-### 12.3 Status and execution
+### 11.3 Status and execution
 
 getIndependentPresetStatus(namespace, name)
 `{ enabled, batch, contextMode, lastRunAt, lastOutcome, lastError, changedVariables }`, or `null`. No identity required — read‑only, and the preset must already be visible via `listIndependentPresets`.
@@ -312,7 +295,7 @@ Runs the update pipeline now, against a background LLM call. Returns a Promise (
 
 ---------------------------------------------------------------------
 
-## 13. Invariants
+## 12. Invariants
 
 - CRUD is synchronous (except `runIndependentPreset`, which is async by nature — it calls an LLM).
 - Calculated variables cannot be externally set — their value is only ever produced by evaluating `expression`.
@@ -324,7 +307,7 @@ Runs the update pipeline now, against a background LLM call. Returns a Promise (
 
 ---------------------------------------------------------------------
 
-## 14. Integration Notes
+## 13. Integration Notes
 
 Core Engines
 Delegates to `preset-manager.js`, `chat-state.js`, `calculated-engine.js`, `calendar-engine.js`, `schedule-engine.js`, and `event-engine.js` — this layer adds namespaced addressing and identity checking on top, it does not reimplement engine logic.
@@ -334,7 +317,7 @@ All data is stored in `context.extensionSettings.state_engine` (no server, no fi
 
 ---------------------------------------------------------------------
 
-## 15. Current Status (2026‑09‑22)
+## 14. Current Status (2026‑09‑22)
 
 - Full API layer implemented across presets, variables, calendars, events, batching, capabilities, notifications, and independent presets (including scheduling)
 - Caller‑identity enforcement is live on every namespaced write (Section 3) — no longer a known gap
@@ -349,7 +332,7 @@ Known limitations:
 
 ---------------------------------------------------------------------
 
-## 16. World Info API
+## 15. World Info API
 `src/world-info/wi-api.js` — exposed globally as `window.StateEngineWI` once the extension loads
 
 A separate, already‑implemented surface for conditionally showing World Info/lorebook entries based on State Engine variable values, and for import/export. Every function takes `(extensionId, instanceId, ...)` first, checked the exact same way as `stateEngine.*` (Section 3) — World Info data itself is not namespaced, so no further ownership is checked (the same as the Calendar API, Section 6.4).
@@ -371,7 +354,7 @@ Both async. Bundles a lorebook together with the State Engine preset(s) bound to
 
 ---------------------------------------------------------------------
 
-## 17. Future Extensions
+## 16. Future Extensions
 
 The API is designed to support:
 - Pretty Panels
