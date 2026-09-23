@@ -20,7 +20,7 @@ Macros are placeholders inside your prompt text that get replaced with live vari
 
 Example:
 
-    The current weather is {{ se.weather }}.
+    The current weather is {{ se__weather }}.
 
 If your `weather` variable is `"GUSTY"`, the prompt becomes:
 
@@ -57,7 +57,7 @@ This is the system that actually expands macros in prompts.
 
 It:
 
-- scans your prompt for `{{ se.identifier }}`  
+- scans your prompt for `{{ se__identifier }}`  
 - calls a function registered for that identifier  
 - replaces the macro with the returned value  
 - runs automatically before sending the prompt  
@@ -70,7 +70,7 @@ This is the system the State Engine now uses for prompt interpolation.
 
 ### ✔ Use this syntax:
 
-    {{ se.variableName }}
+    {{ se__variableName }}
 
 This is the official SillyTavern macro format.  
 The State Engine registers a macro for **every variable name**, so this works for all variables.
@@ -108,31 +108,31 @@ Macros always reflect the **latest** variable values.
 
 ### Static variable
 
-    {{ se.weather }}
+    {{ se__weather }}
 
 → `GUSTY`
 
 ### Calculated variable
 
-    {{ se.total_score }}
+    {{ se__total_score }}
 
 → `17`
 
 ### Boolean
 
-    {{ se.is_indoor }}
+    {{ se__is_indoor }}
 
 → `true`
 
 ### Array
 
-    {{ se.story_flags }}
+    {{ se__story_flags }}
 
 → ["warning", "fog"]
 
 ### Enum
 
-    {{ se.threat_level }}
+    {{ se__threat_level }}
 
 → `high`
 
@@ -143,17 +143,17 @@ Macros always reflect the **latest** variable values.
 ### Whitespace
 Whitespace inside the braces is ignored:
 
-    {{   se.strength   }}
+    {{   se__strength   }}
 
 works exactly the same as:
 
-    {{ se.strength }}
+    {{ se__strength }}
 
 ### Case sensitivity
 Variable names are **case‑sensitive**:
 
-    {{ se.Strength }}   ❌ does not work
-    {{ se.strength }}   ✔ works
+    {{ se__Strength }}   ❌ does not work
+    {{ se__strength }}   ✔ works
 
 ### Live updates
 If you edit a variable in the tracker or manager:
@@ -176,9 +176,9 @@ Macros currently support **variable names only**.
 
 These do **not** work:
 
-    {{ se.strength + se.dexterity }}
-    {{ se.weather.lower() }}
-    {{ se.story_flags.length }}
+    {{ se__strength + se__dexterity }}
+    {{ se__weather.lower() }}
+    {{ se__story_flags.length }}
 
 These expressions are supported in **calculated variables**, but not in prompt macros.
 
@@ -202,7 +202,7 @@ Check:
 
 - Is the State Engine enabled?  
 - Is the variable name spelled exactly?  
-- Are you using `{{ se.name }}` and not `{{getvar::name}}`?
+- Are you using `{{ se__name }}` and not `{{getvar::name}}`?
 
 ### Macro expands to empty
 This is normal if the variable value is:
@@ -225,7 +225,7 @@ This is normal if the variable value is:
 
 ## 10. Summary
 
-- Use `{{ se.variableName }}` to insert variable values into prompts.  
+- Use `{{ se__variableName }}` to insert variable values into prompts.  
 - Do not use `{{getvar::variableName}}`.  
 - The State Engine stores your variables.  
 - SillyTavern’s macro engine expands them.  
