@@ -230,9 +230,6 @@ Optionally, a datetime (Full or Time only, not Date only) can understand plain t
 - fantasy-calendar worldbuilding (seasons, cycles, custom months)
 - a pure time-of-day mood/schedule variable (Time only mode)
 
-### Notes
-A datetime variable defaults into its own "time" batch rather than the main prompt batch — see [[API Reference]] for batching.
-
 ---
 
 ## Image, Image List, Image Map
