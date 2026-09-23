@@ -4,6 +4,8 @@ Last updated: 2026‑09‑22
 
 The **State Engine API** provides a stable, namespaced, identity‑checked interface for SillyTavern extensions and UI modules to read, write, and orchestrate State Engine presets, variables, calendars, events, notifications, and dependency graphs. It sits between UI code and the core engine modules, enforcing invariants such as synchronous CRUD, namespace isolation, caller‑identity checking, and deterministic state behavior.
 
+If you would like to write an extension that makes use of the State Engine's API, feel free to make use of the boilerplate code [here](https://github.com/StygianTechnica/SillyTavern-StateEngine-ExtensionTemplate).
+
 ---------------------------------------------------------------------
 
 ## 1. Overview
